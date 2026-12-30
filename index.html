@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For Bea/Savi | A New Year Story</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="shortcut icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="New Year story home">
+        <span>NEW</span>
+        <strong>YEAR</strong>
+        <span>2027</span>
+      </a>
+      <div class="slide-progress" aria-label="Slide progress">
+        <span id="slideNumber">01</span>
+        <span class="progress-line"><i id="progressFill"></i></span>
+        <span>12</span>
+      </div>
+    </header>
+
+    <main class="story-shell" id="top">
+      <section class="story-grid" aria-label="New Year story">
+        <article class="card intro-card">
+          <span class="tiny-stars">✦ ✧ ✦</span>
+          <p class="eyebrow">For my favorite person</p>
+          <h1>Bea/Savi,<br /><em>my favorite year</em></h1>
+          <div class="ornament">❦</div>
+          <p class="card-copy">Every year is better with you in it. Here is to our next chapter.</p>
+        </article>
+
+        <article class="card letter-card">
+          <span class="tape"></span>
+          <p class="eyebrow">A little note for you</p>
+          <h2>Dear Bea/Savi,</h2>
+          <p>Thank you for making ordinary days feel special. I’m so lucky to begin another year by your side.</p>
+          <button class="mini-button" type="button" data-next aria-label="Open the next New Year card">Read on</button>
+        </article>
+
+        <article class="card countdown-card">
+          <p class="eyebrow">The countdown begins</p>
+          <div class="countdown" aria-label="New Year countdown">
+            <div><strong id="days">365</strong><span>days</span></div>
+            <div><strong id="hours">00</strong><span>hours</span></div>
+            <div><strong id="minutes">00</strong><span>mins</span></div>
+            <div><strong id="seconds">00</strong><span>secs</span></div>
+          </div>
+          <p class="card-copy">Counting down to another year of us.</p>
+        </article>
+
+        <article class="card bingo-card">
+          <p class="eyebrow">Our little memories · XOXO</p>
+          <div class="memory-grid" aria-label="Photo memories">
+            <div class="memory-side">
+              <button class="memory-photo" type="button" aria-label="Open cafe photo">
+                <img src="images/memory-cafe.jfif" alt="Bea/Savi at a cozy cafe" />
+                <span>Our cafe date</span>
+              </button>
+              <button class="memory-photo" type="button" aria-label="Open bouquet photo">
+                <img src="images/memory-bouquet.jfif" alt="A pink bouquet and a sweet gift" />
+                <span>Just because</span>
+              </button>
+              <button class="memory-photo" type="button" aria-label="Open beach photo">
+                <img src="images/memory-beach.jfif" alt="A sunny day by the water" />
+                <span>Sunny days</span>
+              </button>
+              <button class="memory-photo" type="button" aria-label="Open glasses selfie">
+                <img src="images/memory-glasses-selfie.jfif" alt="A cozy selfie wearing glasses" />
+                <span>Cozy nights</span>
+              </button>
+            </div>
+            <button class="memory-photo center-memory" type="button" aria-label="Open our childhood photo">
+              <img src="images/memory-center.jfif" alt="A childhood photo of the two of us together" />
+              <span>Us, always</span>
+            </button>
+            <div class="memory-side">
+              <button class="memory-photo" type="button" aria-label="Open selfie photo">
+                <img src="images/memory-selfie.jfif" alt="A close-up selfie together" />
+                <span>My favorite view</span>
+              </button>
+              <button class="memory-photo" type="button" aria-label="Open portrait photo">
+                <img src="images/memory-portrait.jfif" alt="A playful portrait of Bea/Savi" />
+                <span>Pretty as ever</span>
+              </button>
+              <button class="memory-photo" type="button" aria-label="Open selfie with filter">
+                <img src="images/memory-filter-selfie.jfif" alt="A playful filtered selfie" />
+                <span>Always making me smile</span>
+              </button>
+              <button class="memory-photo" type="button" aria-label="Open gathering photo">
+                <img src="images/memory-gathering.jfif" alt="A happy gathering with Bea/Savi" />
+                <span>Good times together</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card letter-photo-card">
+          <div class="letter-content">
+            <p class="eyebrow">A letter for you</p>
+            <h2>Dear Bea/Savi,</h2>
+            <p>My favorite moments are the ones I get to share with you. Thank you for filling my days with laughter, comfort, and so much love.</p>
+            <p>I can’t wait to make more memories together in the year ahead.</p>
+            <p class="letter-signoff">Yours, always ♥</p>
+          </div>
+          <button class="memory-photo letter-picture" type="button" aria-label="Open your photo">
+            <img src="images/letter-photo.jpg" alt="Bea/Savi sitting in a cozy room" />
+            <span>A moment I want to keep</span>
+          </button>
+        </article>
+
+        <article class="card wrapped-card">
+          <p class="eyebrow">A message for you</p>
+          <div class="voice-phone" aria-label="Phone voice message">
+            <div class="voice-phone-speaker"></div>
+            <div class="voice-message">
+              <button class="voice-play" id="voicePlay" type="button" aria-label="Play voice message" aria-pressed="false">
+                <span class="voice-play-icon">▶</span>
+              </button>
+              <div class="voice-body">
+                <div class="voice-title">
+                  <strong>For Bea/Savi</strong>
+                  <span id="voiceTime">0:00</span>
+                </div>
+                <div class="voice-wave" id="voiceWave" aria-hidden="true"></div>
+                <input class="voice-progress" id="voiceProgress" type="range" min="0" max="100" value="0" aria-label="Voice message progress" />
+              </div>
+              <audio id="voiceAudio" preload="metadata">
+                <source src="images/slide7-couple-2.mp4" type="video/mp4" />
+              </audio>
+            </div>
+          </div>
+          <p>Tap play to hear my message.</p>
+        </article>
+
+        <article class="card love-card">
+          <p class="script small">I love you, Bea/Savi</p>
+          <div class="slide7-collage">
+            <button class="slide7-photo" type="button" aria-label="Expand first slide 7 photo" data-slide7-photo="0">
+              <img src="images/slide7-new-1.jfif" alt="A happy memory with Bea/Savi" />
+            </button>
+            <button class="slide7-photo" type="button" aria-label="Expand second slide 7 photo" data-slide7-photo="1">
+              <img src="images/slide7-new-2.jfif" alt="Another sweet memory with Bea/Savi" />
+            </button>
+          </div>
+          <p class="card-copy">Thank you for every laugh, every hug, and every little moment we made ours.</p>
+        </article>
+
+        <article class="card moments-card">
+          <p class="eyebrow">My favorite person</p>
+          <div class="moments-grid">
+            <button class="moment slide8-photo" type="button" data-slide8-photo="0" aria-label="Expand slide 8 photo 1">
+              <img src="images/slide8-1.jfif" alt="A sweet selfie" />
+            </button>
+            <button class="moment slide8-photo" type="button" data-slide8-photo="1" aria-label="Expand slide 8 photo 2">
+              <img src="images/slide8-2.jfif" alt="Bea/Savi at the beach" />
+            </button>
+            <button class="moment slide8-photo" type="button" data-slide8-photo="2" aria-label="Expand slide 8 photo 3">
+              <img src="images/slide8-3.jfif" alt="Bea/Savi at the beach" />
+            </button>
+            <button class="moment slide8-photo" type="button" data-slide8-photo="3" aria-label="Expand slide 8 photo 4">
+              <img src="images/slide8-4.jfif" alt="Bea/Savi with medals" />
+            </button>
+          </div>
+          <p>Every picture with you is a favorite.</p>
+        </article>
+
+        <article class="card promise-card slide9-video-card">
+          <p class="eyebrow">A little message before this one</p>
+          <p class="slide9-message">Before you press play, I just want you to know this year is brighter because you’re in it.</p>
+          <div class="slide9-video-wrap">
+            <video id="slide9Video" class="slide9-video" playsinline preload="metadata" poster="" controls>
+              <source src="images/slide9-video.mp4" type="video/mp4" />
+            </video>
+            <button class="slide9-play" id="slide9Play" type="button" aria-label="Play the short video">
+              <span>▶</span>
+              <small>Press play</small>
+            </button>
+          </div>
+        </article>
+
+        <article class="card envelope-card" id="longLetterSlide">
+          <p class="eyebrow">A letter that won’t fit in a text</p>
+          <button class="envelope-button" id="envelopeButton" type="button" aria-label="Open the long love letter" aria-expanded="false">
+            <span class="envelope-flap"></span>
+            <span class="envelope-seal">♥</span>
+            <span class="envelope-label">For Bea/Savi</span>
+          </button>
+          <p class="envelope-hint">Tap to open</p>
+          <div class="letter-dialog" id="longLetter" role="dialog" aria-label="Long love letter" aria-hidden="true">
+            <button class="letter-close" id="letterClose" type="button" aria-label="Close letter">×</button>
+            <div class="letter-paper">
+              <p class="letter-date">December 31, 2026</p>
+              <h2>My dearest Bea/Savi,</h2>
+              <p>As this year comes to an end, I keep thinking about every small moment that brought us closer. The laughter we shared, the quiet conversations, the silly selfies, and even the ordinary days felt special simply because we experienced them together.</p>
+              <p>You have a way of making people feel seen and cared for. Your kindness, your smile, and the warmth you bring into my life mean more to me than I can always express. When life feels uncertain, knowing that I have you makes the future feel a little brighter.</p>
+              <p>Thank you for being patient with me, for understanding me, and for staying beside me through the moments that mattered. Thank you for every memory we have already made and for every memory that is still waiting for us.</p>
+              <p>For the new year, I don’t need everything to be perfect. I just want more late conversations, more reasons to laugh, more adventures, more quiet comfort, and more days where I get to choose you all over again.</p>
+              <p>I hope this year brings you happiness, peace, confidence, and every beautiful thing your heart has been asking for. I will always be cheering for you, supporting you, and loving you through every version of the life we build together.</p>
+              <p>My promise is simple: I will keep choosing us. I will listen, care, grow, and stand with you through whatever comes next. No matter where this year takes us, I am grateful that I get to experience it with you.</p>
+              <p class="letter-signoff">Happy New Year, my love.<br />I love you, Bea/Savi. ♥</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card playlist-card">
+          <p class="eyebrow">Our New Year song</p>
+          <iframe
+            class="youtube-player"
+            src="https://www.youtube-nocookie.com/embed/DEhLOH7sitA?autoplay=1&loop=1&playlist=DEhLOH7sitA&playsinline=1&rel=0"
+            title="Our New Year song"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+          <a class="song-link" href="https://youtu.be/DEhLOH7sitA" target="_blank" rel="noopener noreferrer">Open song on YouTube ↗</a>
+        </article>
+
+        <article class="card final-card">
+          <span class="tiny-stars">✦ ✧ ✦</span>
+          <p class="eyebrow">The next chapter</p>
+          <h2>Happy New Year,<br /><em>my love</em></h2>
+          <p>I love you, Bea/Savi. Here’s to us. ♥</p>
+        </article>
+      </section>
+    </main>
+
+    <nav class="slide-nav" aria-label="Story controls">
+      <button class="nav-arrow" id="closeButton" type="button" aria-label="Previous slide">←</button>
+      <div class="dots" aria-label="Choose a slide"></div>
+      <button class="nav-arrow" id="nextButton" type="button" aria-label="Next slide">→</button>
+    </nav>
+
+    <div class="wish-toast" id="wishToast" role="status">Wish sent ✨</div>
+    <dialog class="photo-dialog" id="photoDialog" aria-label="Photo memory">
+      <button class="photo-close" id="photoClose" type="button" aria-label="Close photo">×</button>
+      <button class="photo-step previous" id="photoPrevious" type="button" aria-label="Previous photo">←</button>
+      <img id="dialogPhoto" alt="" />
+      <button class="photo-step next" id="photoNext" type="button" aria-label="Next photo">→</button>
+      <p id="dialogCaption"></p>
+    </dialog>
+    <script src="script.js"></script>
+  </body>
+</html>
