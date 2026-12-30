@@ -100,7 +100,7 @@ document.querySelectorAll("[data-slide7-photo]").forEach((button) => {
 const slide8Photos = [
   { src: "images/slide8-1.jfif", alt: "A sweet selfie", caption: "One of my favorite smiles" },
   { src: "images/slide8-2.jfif", alt: "Bea/Savi at the beach", caption: "A peaceful day by the sea" },
-  { src: "images/slide8-3.jfif", alt: "Bea/Savi at the beach", caption: "Another little moment worth keeping" },
+  { src: "images/kyle69.jfif", alt: "Bea/Savi at the beach", caption: "Another little moment worth keeping" },
   { src: "images/slide8-4.jfif", alt: "Bea/Savi with medals", caption: "So proud of you" },
 ];
 
