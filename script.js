@@ -50,26 +50,45 @@ const photoDialog = document.getElementById("photoDialog");
 const dialogPhoto = document.getElementById("dialogPhoto");
 const dialogCaption = document.getElementById("dialogCaption");
 let activePhoto = 0;
+let dialogPhotos = [];
+
+function openPhotoDialog(photos, index) {
+  dialogPhotos = photos;
+  showDialogPhoto(index);
+  if (!photoDialog.open) photoDialog.showModal();
+}
+
+function showDialogPhoto(index) {
+  if (!dialogPhotos.length) return;
+  activePhoto = (index + dialogPhotos.length) % dialogPhotos.length;
+  const photo = dialogPhotos[activePhoto];
+  dialogPhoto.src = photo.src;
+  dialogPhoto.alt = photo.alt;
+  dialogCaption.textContent = photo.caption;
+}
 
 function showMemoryPhoto(index) {
-  activePhoto = (index + memoryPhotos.length) % memoryPhotos.length;
-  const button = memoryPhotos[activePhoto];
-  const image = button.querySelector("img");
-  dialogPhoto.src = image.src;
-  dialogPhoto.alt = image.alt;
-  dialogCaption.textContent = button.querySelector("span").textContent;
+  const photos = memoryPhotos.map((button) => {
+    const image = button.querySelector("img");
+    const label = button.querySelector("span");
+    return {
+      src: image.src,
+      alt: image.alt,
+      caption: label?.textContent.trim() || image.alt,
+    };
+  });
+  openPhotoDialog(photos, index);
 }
 
 memoryPhotos.forEach((button, index) => {
   button.addEventListener("click", () => {
     showMemoryPhoto(index);
-    photoDialog.showModal();
   });
 });
 
 document.getElementById("photoClose").addEventListener("click", () => photoDialog.close());
-document.getElementById("photoPrevious").addEventListener("click", () => showMemoryPhoto(activePhoto - 1));
-document.getElementById("photoNext").addEventListener("click", () => showMemoryPhoto(activePhoto + 1));
+document.getElementById("photoPrevious").addEventListener("click", () => showDialogPhoto(activePhoto - 1));
+document.getElementById("photoNext").addEventListener("click", () => showDialogPhoto(activePhoto + 1));
 photoDialog.addEventListener("click", (event) => {
   if (event.target === photoDialog) photoDialog.close();
 });
@@ -90,10 +109,7 @@ const slide7Photos = [
 document.querySelectorAll("[data-slide7-photo]").forEach((button) => {
   button.addEventListener("click", () => {
     const index = Number(button.dataset.slide7Photo);
-    dialogPhoto.src = slide7Photos[index].src;
-    dialogPhoto.alt = slide7Photos[index].alt;
-    dialogCaption.textContent = slide7Photos[index].caption;
-    photoDialog.showModal();
+    openPhotoDialog(slide7Photos, index);
   });
 });
 
@@ -107,10 +123,7 @@ const slide8Photos = [
 document.querySelectorAll("[data-slide8-photo]").forEach((button) => {
   button.addEventListener("click", () => {
     const index = Number(button.dataset.slide8Photo);
-    dialogPhoto.src = slide8Photos[index].src;
-    dialogPhoto.alt = slide8Photos[index].alt;
-    dialogCaption.textContent = slide8Photos[index].caption;
-    photoDialog.showModal();
+    openPhotoDialog(slide8Photos, index);
   });
 });
 
@@ -253,10 +266,17 @@ function showSlide(index) {
 }
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && longLetter.classList.contains("open")) {
-    closeLongLetter();
+  if (photoDialog.open) {
+    if (event.key === "ArrowRight") showDialogPhoto(activePhoto + 1);
+    if (event.key === "ArrowLeft") showDialogPhoto(activePhoto - 1);
+    if (event.key === "Escape") photoDialog.close();
     return;
   }
+  if (longLetter.classList.contains("open")) {
+    if (event.key === "Escape") closeLongLetter();
+    return;
+  }
+  if (event.target.matches("input, textarea, select")) return;
   if (event.key === "ArrowRight") showSlide(currentSlide + 1);
   if (event.key === "ArrowLeft") showSlide(currentSlide - 1);
   if (event.key === "Home") showSlide(0);
